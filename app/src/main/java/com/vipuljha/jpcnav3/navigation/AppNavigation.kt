@@ -1,5 +1,11 @@
 package com.vipuljha.jpcnav3.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
@@ -31,6 +37,22 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             entry<Route.Error> {
                 ErrorScreen()
             }
+        },
+        transitionSpec = {
+            slideInHorizontally(
+                initialOffsetX = { it },
+                animationSpec = tween(400)
+            ) togetherWith slideOutHorizontally(
+                targetOffsetX = { it },
+                animationSpec = tween(400)
+            )
+        },
+        predictivePopTransitionSpec = {
+            fadeIn(
+                animationSpec = tween(200)
+            ) togetherWith fadeOut(
+                animationSpec = tween(200)
+            )
         }
     )
 }
