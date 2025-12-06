@@ -14,6 +14,8 @@ import androidx.navigation3.ui.NavDisplay
 import com.vipuljha.jpcnav3.screens.DetailScreen
 import com.vipuljha.jpcnav3.screens.ErrorScreen
 import com.vipuljha.jpcnav3.screens.HomeScreen
+import com.vipuljha.jpcnav3.utils.back
+import com.vipuljha.jpcnav3.utils.open
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -26,12 +28,24 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         entryProvider = entryProvider {
             entry<Route.Home> {
                 HomeScreen { id ->
-                    backStack.add(Route.Detail(id = id))
+
+                    // Original way
+                    //backStack.add(Route.Detail(id = id))
+
+                    // My extension function
+                    backStack.open(Route.Detail(id = id))
                 }
             }
 
             entry<Route.Detail> { key ->
-                DetailScreen(id = key.id)
+                DetailScreen(id = key.id) {
+
+                    // Original way
+                    //backStack.removeLastOrNull()
+
+                    // My extension function
+                    backStack.back()
+                }
             }
 
             entry<Route.Error> {
