@@ -1,0 +1,36 @@
+package com.vipuljha.jpcnav3.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import com.vipuljha.jpcnav3.screens.DetailScreen
+import com.vipuljha.jpcnav3.screens.ErrorScreen
+import com.vipuljha.jpcnav3.screens.HomeScreen
+
+@Composable
+fun AppNavigation(modifier: Modifier = Modifier) {
+    val backStack = rememberNavBackStack(Route.Home)
+
+    NavDisplay(
+        backStack = backStack,
+        modifier = modifier,
+        onBack = { backStack.removeLastOrNull() },
+        entryProvider = entryProvider {
+            entry<Route.Home> {
+                HomeScreen { id ->
+                    backStack.add(Route.Detail(id = id))
+                }
+            }
+
+            entry<Route.Detail> { key ->
+                DetailScreen(id = key.id)
+            }
+
+            entry<Route.Error> {
+                ErrorScreen()
+            }
+        }
+    )
+}
